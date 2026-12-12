@@ -3,7 +3,7 @@ version: 1
 github:
   enabled: true
   owner: SuperJMN
-  repo: FIFOCalculator
+  repo: Avalonia-FifoCalculator
   token:
     from: env
     name: GITHUB_TOKEN
