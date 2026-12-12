@@ -7,8 +7,8 @@
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 	</PropertyGroup>
 
-	<!-- Desktop package metadata. Description and PackageProjectUrl are read by DotnetDeployer/DotnetPackaging;
-	     ApplicationId (reverse-DNS id for the AppStream/.desktop identity) is not read by any tool yet -->
+	<!-- Linux package metadata read by DotnetDeployer/DotnetPackaging: Description, PackageProjectUrl (AppStream homepage)
+	     and ApplicationId (reverse-DNS id that names the desktop entry and the AppStream component) -->
 	<PropertyGroup>
 		<Description>Calculate capital gains and losses using the FIFO method</Description>
 		<PackageProjectUrl>https://github.com/SuperJMN/Avalonia-FifoCalculator</PackageProjectUrl>
