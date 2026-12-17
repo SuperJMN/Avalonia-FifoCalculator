@@ -10,8 +10,11 @@ This is a .NET 10 Avalonia solution. Core FIFO calculation logic lives in `src/F
 - `dotnet build FIFOCalculator.sln`: compile the projects included in the solution.
 - `dotnet test tests/TestProject1.csproj`: run the xUnit test suite.
 - `dotnet run --project src/FIFOCalculator.Desktop/FIFOCalculator.Desktop.csproj`: launch the desktop Avalonia app locally.
-- `./build.sh PackDebian`: run the default NUKE packaging path for Debian output.
-- `./build.sh PackWindows`, `./build.sh PackAndroid`, or `./build.sh Publish`: build platform packages through NUKE.
+- `dnx dotnetdeployer.tool -y -- --package-only --package-project src/FIFOCalculator.Desktop/FIFOCalculator.Desktop.csproj --package-target appimage:x64 --output-dir <dir>`: build a release package locally without publishing it.
+
+## Releases
+
+DotnetDeployer.Fleet releases every merge to `master` as described in `deployer.yaml`; pull requests are not built. Before merging, run `dotnet build FIFOCalculator.sln -c Release` and then `dotnet test FIFOCalculator.sln -c Release --no-build`. The NUKE project in `build` is no longer used for releases.
 
 ## Coding Style & Naming Conventions
 
@@ -27,4 +30,4 @@ Recent history uses conventional commits such as `feat:`, `fix:`, `refactor:`, a
 
 ## Agent-Specific Instructions
 
-When inspecting Zafiro internals, use the local source instead of guessing from package metadata: `/mnt/fast/Repos/Zafiro` for core code and `/mnt/fast/Repos/Zafiro.Avalonia` for UI controls, panels, styles, and mixins.
+When inspecting Zafiro internals, use the local source instead of guessing from package metadata: `/home/jmn/Repos/Zafiro` for core code and `/home/jmn/Repos/Zafiro.Avalonia` for UI controls, panels, styles, and mixins.

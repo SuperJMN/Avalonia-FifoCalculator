@@ -16,7 +16,7 @@ dotnet test tests/TestProject1.csproj
 dotnet test tests/TestProject1.csproj --filter "FullyQualifiedName~SellAtProfit"
 ```
 
-The Nuke build system (`build/Build.cs`) handles packaging and release. Invoke it via `./build.sh` (Linux) or `build.cmd` (Windows). Key targets: `PackDebian`, `PackWindows`, `PackAndroid`, `Publish`.
+DotnetDeployer.Fleet packages and releases every merge to `master` using `deployer.yaml`. The Nuke project in `build` is no longer used for releases.
 
 ## Architecture
 
